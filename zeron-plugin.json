@@ -1,0 +1,114 @@
+{
+  "description": "Lets agents in Zeron chats use Zeron's own browser: open a page, read it, click, type, run JavaScript.",
+  "entry": "init.luau",
+  "id": "agent-browser",
+  "name": "Agent Browser",
+  "permissions": [
+    "web",
+    "tools",
+    "ui.add"
+  ],
+  "signature": {
+    "files": {
+      "README.md": "8d62e84d2c06ca26761ee465476c6481150f16544bab678fc830ce6c379ee935",
+      "init.luau": "d5690f127cac38405fce6a8cda7d99bc81f32ac03990828e1e4b433dabbb004f",
+      "locales/en.json": "46f0a346a9ef30289dc6def09db905bf0b93dfe19d08bac1753a992158c632cc",
+      "zeron.luau": "a5f50d8840907893142590b024a095b0f39d1d28aaa06589708f73f8ac01c98d"
+    },
+    "key": "AUhnliT3HG8UJW3gmh-xrjxq6NjNfWJBTqTOT6AGn_A",
+    "sig": "Ay14VLANTpl662-v_cnzZUj-QVlPoGG1RSHqdyhy-NgaLOF_biFfgYO9rLzLp6TEbGfSrwDN98C7fItztJJ-AQ"
+  },
+  "tools": [
+    {
+      "description": "Open a URL in Zeron's own browser (signed in as the person, e.g. Google) and wait for it to load. Returns the final url and title. One shared page: each open replaces the last.",
+      "input": {
+        "properties": {
+          "url": {
+            "description": "http(s) URL",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "name": "browser_open"
+    },
+    {
+      "description": "Read the open page: its url, title, visible text, and a numbered list of links, buttons and fields. Use the numbers with browser_click and browser_type.",
+      "input": {
+        "properties": {
+          "max_chars": {
+            "description": "Cap on the text returned (default 20000)",
+            "type": "integer"
+          },
+          "selector": {
+            "description": "CSS selector to read only part of the page (default: body)",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "browser_read"
+    },
+    {
+      "description": "Click an element on the open page, by its number from browser_read or by CSS selector, then wait for any page load.",
+      "input": {
+        "properties": {
+          "ref": {
+            "description": "Element number from browser_read",
+            "type": "integer"
+          },
+          "selector": {
+            "description": "CSS selector, used when ref is not given",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "browser_click"
+    },
+    {
+      "description": "Type text into a field on the open page, by its number from browser_read or by CSS selector. Replaces what the field holds. submit=true presses Enter / submits its form.",
+      "input": {
+        "properties": {
+          "ref": {
+            "type": "integer"
+          },
+          "selector": {
+            "type": "string"
+          },
+          "submit": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "browser_type"
+    },
+    {
+      "description": "Run a JavaScript expression in the open page and return its result as text (objects as JSON). For anything the other tools don't cover: scrolling, history.back(), reading attributes.",
+      "input": {
+        "properties": {
+          "js": {
+            "description": "An expression; wrap statements in an IIFE",
+            "type": "string"
+          }
+        },
+        "required": [
+          "js"
+        ],
+        "type": "object"
+      },
+      "name": "browser_eval"
+    }
+  ],
+  "version": "0.1.0"
+}
